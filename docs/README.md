@@ -8,6 +8,8 @@
 
 *   [Base entry](./base-entry.md "The shared properties for all entries") – `https://poseidat.org/schema/core/base-entry.json`
 
+*   [Beacon](./beacon.md "The state of a single beacon as received by the blackbox during the measurement interval") – `https://poseidat.org/schema/core/measurement/beacon.json`
+
 *   [Company](./company.md "The details of a (commercial) company") – `https://poseidat.org/schema/core/persona/company.json`
 
 *   [ContactDetails](./contact-details.md "Contact information for persona") – `https://poseidat.org/schema/core/contact-details.json`
@@ -67,6 +69,8 @@
 *   [GNSS fix quality](./gnss-fix-quality.md "The quality of a GNSS receiver's fix") – `https://poseidat.org/schema/enum/gnss-fix-quality.json`
 
 *   [GNSS fix type](./gnss-fix-type.md "The type of a GNSS receiver's fix") – `https://poseidat.org/schema/enum/gnss-fix-type.json`
+
+*   [Gear beacon](./gear-beacon.md "One measurement interval of a blackbox: the vessel position as determined by the blackbox and the state of every beacon it listens to, the control beacon on board and the beacons on the fishing gear") – `https://poseidat.org/schema/core/measurement/gear-beacon.json`
 
 *   [Geometry Type](./route-geometry-type.md "The types of geometry used to calculate the distance between two positions") – `https://poseidat.org/schema/enum/route-geometry-type.json`
 
@@ -181,6 +185,10 @@
 *   [Untitled array in Fishing catch processed](./fishing-catch-processed-properties-package_labels.md "An array of strings with the package labels for each package") – `https://poseidat.org/schema/core/fishing-catch-processed.json#/properties/package_labels`
 
 *   [Untitled array in Fishing catch processed](./fishing-catch-processed-properties-package_labels.md "An array of strings with the package labels for each package") – `https://poseidat.org/schema/core/fishing-catch-processed.json#/properties/package_labels`
+
+*   [Untitled array in Gear beacon](./gear-beacon-properties-beacons.md "The beacons of the blackbox, one item per beacon") – `https://poseidat.org/schema/core/measurement/gear-beacon.json#/properties/beacons`
+
+*   [Untitled array in Gear beacon](./gear-beacon-properties-beacons.md "The beacons of the blackbox, one item per beacon") – `https://poseidat.org/schema/core/measurement/gear-beacon.json#/properties/beacons`
 
 *   [Waypoints](./fishing-tow-properties-waypoints.md "The collection of geographical locations logged during the tow") – `https://poseidat.org/schema/core/fishing-tow.json#/properties/waypoints`
 

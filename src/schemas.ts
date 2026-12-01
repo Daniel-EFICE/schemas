@@ -33,6 +33,8 @@ import * as baseScale from './schema/core/measurement/scale.json';
 import * as baseSpatialAxes from './schema/core/measurement/spatial-axes.json';
 import * as baseSpeedlog from './schema/core/measurement/speedlog.json';
 import * as baseWeather from './schema/core/measurement/weather.json';
+import * as baseBeacon from './schema/core/measurement/beacon.json';
+import * as baseGearBeacon from './schema/core/measurement/gear-beacon.json';
 import * as baseSubsurface from './schema/core/measurement/subsurface.json';
 import * as baseSubsurfaceSample from './schema/core/measurement/subsurface-sample.json';
 import * as baseTripEntry from './schema/core/trip-entry.json';
@@ -95,7 +97,9 @@ export const schemas = {
       subsurface: baseSubsurface as JSONSchema7,
       subsurfaceSample: baseSubsurfaceSample as JSONSchema7,
       speedlog: baseSpeedlog as JSONSchema7,
-      weather: baseWeather as JSONSchema7
+      weather: baseWeather as JSONSchema7,
+      beacon: baseBeacon as JSONSchema7,
+      gearBeacon: baseGearBeacon as JSONSchema7
     },
     persona: {
       company: baseCompany as JSONSchema7

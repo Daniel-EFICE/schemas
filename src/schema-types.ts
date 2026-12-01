@@ -263,6 +263,16 @@ export interface IEquipmentEquipment {
   /** The collection of devices of which this equipment is composed */ devices: IEquipmentDevice[];
 }
 
+/** The state of a single beacon as received by the blackbox during the measurement interval */
+export interface IMeasurementBeacon {
+  /** The unique identifier of the beacon, usually its Bluetooth MAC address. Example: D5:60:D3:A5:84:2F */ id?: string;
+  /** Where the beacon is mounted, as reported by the blackbox: controle for the control beacon on board, otherwise the end of the gear (boeg = bow, brug = bridge) and its side (bakboord = port, stuurboord = starboard). Example: controle, boeg_bakboord, brug_bakboord, boeg_stuurboord, brug_stuurboord */ pos?: string;
+  /** Indicates the beacon was received by the blackbox during the measurement interval. A gear beacon under water is not received, so a gear is in the water when none of its beacons is received */ signal: boolean;
+  /** The battery state of charge in percent. Only known while the beacon is received */ battery_soc?: number;
+  /** The received signal strength in dBm */ rssi?: number;
+  /** Indicates the tamper seal of the beacon is open. Only known while the beacon is received */ tamper?: boolean;
+}
+
 /** Fuel consumption of a certain engine. */
 export interface IMeasurementFuelConsumption {
   /** The current fuel consumption in liters per hour */ current_consumption: number;
@@ -270,6 +280,12 @@ export interface IMeasurementFuelConsumption {
   /** The current peak fuel consumption in liters per hour */ current_peak_consumption?: number;
   /** The total number of liters consumed in the last hour */ last_hour_consumption?: number;
   /** The total number of liters consumed in the last 24 hours */ last_day_consumption?: number;
+}
+
+/** One measurement interval of a blackbox: the vessel position as determined by the blackbox and the state of every beacon it listens to, the control beacon on board and the beacons on the fishing gear */
+export interface IMeasurementGearBeacon {
+  /** The position of the vessel as determined by the blackbox during the measurement interval. The beacons have no position of their own */ position?: IMeasurementPosition;
+  /** The beacons of the blackbox, one item per beacon. Where a beacon is mounted is given by its pos, for example controle for the control beacon on board or boeg_bakboord for the beacon at the bow end of the port side gear */ beacons: IMeasurementBeacon[];
 }
 
 /** The value of a certain type of measurement */
@@ -284,6 +300,7 @@ export interface IMeasurementMeasurementValue {
   /** A subsurface measurement */ subsurface?: IMeasurementSubsurface;
   /** A speedlog measurement */ speedlog?: IMeasurementSpeedlog;
   /** A weather station measurement */ weather?: IMeasurementWeather;
+  /** A blackbox gear beacon measurement */ gear_beacon?: IMeasurementGearBeacon;
 }
 
 /** A number representing a measurement from a sensor */
@@ -418,7 +435,7 @@ export type IEnumGnssFixQuality = "INVALID" | "GPS_FIX" | "DGPS_FIX";
 
 export type IEnumGnssFixType = "NOT_AVAILABLE" | "2D_FIX" | "3D_FIX";
 
-export type IEnumMeasurementType = "ACCELERATION" | "ANGULAR_VELOCITY" | "CURRENT" | "DEPTH" | "ENERGY_CONSUMPTION" | "FORCE" | "FUEL_CONSUMPTION" | "HUMIDITY" | "MAGNETISM" | "ONOFF" | "POSITION" | "POWER" | "PRESSURE" | "ROUTE" | "RPM" | "SCALE" | "SPATIAL_AXES" | "SPEED" | "SUBSURFACE" | "TEMPERATURE" | "TRAWL_TENSION" | "VOLTAGE" | "SPEEDLOG" | "WEATHER";
+export type IEnumMeasurementType = "ACCELERATION" | "ANGULAR_VELOCITY" | "CURRENT" | "DEPTH" | "ENERGY_CONSUMPTION" | "FORCE" | "FUEL_CONSUMPTION" | "HUMIDITY" | "MAGNETISM" | "ONOFF" | "POSITION" | "POWER" | "PRESSURE" | "ROUTE" | "RPM" | "SCALE" | "SPATIAL_AXES" | "SPEED" | "SUBSURFACE" | "TEMPERATURE" | "TRAWL_TENSION" | "VOLTAGE" | "SPEEDLOG" | "WEATHER" | "GEAR_BEACON";
 
 export type IEnumReasonArrival = "ECY" | "GRD" | "LAN" | "OTH" | "REF" | "REP" | "RES" | "SCR" | "SHE" | "TRA";
 

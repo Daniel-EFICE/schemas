@@ -34,6 +34,8 @@ one (and only one) of
 
 *   [Untitled undefined type in Measurement value](measurement-value-oneof-8.md "check type definition")
 
+*   [Untitled undefined type in Measurement value](measurement-value-oneof-9.md "check type definition")
+
 # Measurement value Properties
 
 | Property                              | Type     | Required | Nullable       | Defined by                                                                                                                                                              |
@@ -48,6 +50,7 @@ one (and only one) of
 | [subsurface](#subsurface)             | `object` | Optional | cannot be null | [Measurement value](measurement-value-properties-subsurface-measurements.md "https://poseidat.org/schema/core/measurement/subsurface.json#/properties/subsurface")      |
 | [speedlog](#speedlog)                 | `object` | Optional | cannot be null | [Measurement value](measurement-value-properties-speedlog.md "https://poseidat.org/schema/core/measurement/speedlog.json#/properties/speedlog")                         |
 | [weather](#weather)                   | `object` | Optional | cannot be null | [Measurement value](measurement-value-properties-weather.md "https://poseidat.org/schema/core/measurement/weather.json#/properties/weather")                            |
+| [gear_beacon](#gear_beacon)           | `object` | Optional | cannot be null | [Measurement value](measurement-value-properties-gear-beacon.md "https://poseidat.org/schema/core/measurement/gear-beacon.json#/properties/gear_beacon")                |
 
 ## type
 
@@ -97,6 +100,7 @@ The measurement types
 | `"VOLTAGE"`            |             |
 | `"SPEEDLOG"`           |             |
 | `"WEATHER"`            |             |
+| `"GEAR_BEACON"`        |             |
 
 ## position
 
@@ -259,3 +263,21 @@ A combination of all posible weather station measurements
 ### weather Type
 
 `object` ([Weather](measurement-value-properties-weather.md))
+
+## gear_beacon
+
+One measurement interval of a blackbox: the vessel position as determined by the blackbox and the state of every beacon it listens to, the control beacon on board and the beacons on the fishing gear
+
+`gear_beacon`
+
+*   is optional
+
+*   Type: `object` ([Gear beacon](measurement-value-properties-gear-beacon.md))
+
+*   cannot be null
+
+*   defined in: [Measurement value](measurement-value-properties-gear-beacon.md "https://poseidat.org/schema/core/measurement/gear-beacon.json#/properties/gear_beacon")
+
+### gear_beacon Type
+
+`object` ([Gear beacon](measurement-value-properties-gear-beacon.md))

@@ -43,6 +43,10 @@
     "weather": {
       "description": "A weather station measurement",
       "$ref": "https://poseidat.org/schema/core/measurement/weather.json"
+    },
+    "gear_beacon": {
+      "description": "A blackbox gear beacon measurement",
+      "$ref": "https://poseidat.org/schema/core/measurement/gear-beacon.json"
     }
  },
  "oneOf": [
@@ -54,7 +58,8 @@
    { "required": [ "type", "spatial_axes" ] },
    { "required": [ "type", "subsurface" ] },
    { "required": [ "type", "speedlog" ] },
-   { "required": [ "type", "weather" ] }
+   { "required": [ "type", "weather" ] },
+   { "required": [ "type", "gear_beacon" ] }
  ],
   "type": "object",
   "additionalProperties": false
